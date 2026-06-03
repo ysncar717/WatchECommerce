@@ -1,0 +1,70 @@
+﻿@model Core.Concretes.DTOs.RegisterDto
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="p-5" style="background-color: #141414; border: 1px solid #222222;">
+                <div class="text-center mb-4">
+                    <h3 class="text-uppercase fw-light tracking-widest text-white" style="letter-spacing: 3px;">Kayıt Olun</h3>
+                    <p class="text-muted small">Chronos dünyasının ayrıcalıklarına erişin</p>
+                </div>
+
+                <form asp-controller="Accounts" asp-action="Register" method="post">
+                    <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FirstName" class="form-label text-uppercase text-muted small" style="letter-spacing: 1px;">Adınız</label>
+                        <input asp-for="FirstName" class="form-control bg-dark text-white border-secondary rounded-0 py-2" style="border-color: #333333 !important;" required />
+                        <span asp-validation-for="FirstName" class="text-danger small"></span>
+                    </div>
+                   
+                    <div class="mb-3">
+                        <label asp-for="LastName" class="form-label text-uppercase text-muted small" style="letter-spacing: 1px;">Soyadınız</label>
+                        <input asp-for="LastName" class="form-control bg-dark text-white border-secondary rounded-0 py-2" style="border-color: #333333 !important;" required />
+                        <span asp-validation-for="LastName" class="text-danger small"></span>
+                    </div>
+                    
+                  
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label text-uppercase text-muted small" style="letter-spacing: 1px;">E-Posta Adresi</label>
+                        <input asp-for="Email" class="form-control bg-dark text-white border-secondary rounded-0 py-2" style="border-color: #333333 !important;" required />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="City" class="form-label text-uppercase text-muted small" style="letter-spacing: 1px;">İl</label>
+                        <input asp-for="City" class="form-control bg-dark text-white border-secondary rounded-0 py-2" style="border-color: #333333 !important;" required />
+                        <span asp-validation-for="City" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="District" class="form-label text-uppercase text-muted small" style="letter-spacing: 1px;">İlçe</label>
+                        <input asp-for="District" class="form-control bg-dark text-white border-secondary rounded-0 py-2" style="border-color: #333333 !important;" required />
+                        <span asp-validation-for="District" class="text-danger small"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label text-uppercase text-muted small" style="letter-spacing: 1px;">Şifre</label>
+                        <input asp-for="Password" type="password" class="form-control bg-dark text-white border-secondary rounded-0 py-2" style="border-color: #333333 !important;" required />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="ConfirmPassword" class="form-label text-uppercase text-muted small" style="letter-spacing: 1px;">Şifre Onay</label>
+                        <input asp-for="ConfirmPassword" type="password" class="form-control bg-dark text-white border-secondary rounded-0 py-2" style="border-color: #333333 !important;" required />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-luxury w-100 py-2 text-uppercase mb-3">Hesabımı Oluştur</button>
+                    
+                    <div class="text-center">
+                        <a href="/Accounts/Login" class="text-decoration-none text-secondary small">Zaten bir hesabınız var mı? Giriş yapın</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

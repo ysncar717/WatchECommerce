@@ -1,0 +1,105 @@
+﻿@model Core.Concretes.DTOs.CheckoutDto
+
+@{
+    ViewData["Title"] = "Ödeme ve Teslimat Bilgileri";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Ödeme ve Teslimat Bilgileri</h2>
+    
+    <form asp-controller="Order" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="text-danger alert alert-danger mb-4" role="alert"></div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-truck"></i> Kargo ve Teslimat Bilgileri</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FirstName" class="form-label">Adınız</label>
+                                <input asp-for="FirstName" class="form-control" required />
+                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="LastName" class="form-label">Soyadınız</label>
+                                <input asp-for="LastName" class="form-control" required />
+                                <span asp-validation-for="LastName" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber" class="form-label">Telefon Numarası</label>
+                            <input asp-for="PhoneNumber" class="form-control" placeholder="0555XXXXXXX" required />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="City" class="form-label">Şehir</label>
+                            <input asp-for="City" class="form-control" required />
+                            <span asp-validation-for="City" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Address" class="form-label">Açık Adres</label>
+                            <textarea asp-for="Address" class="form-control" rows="4" placeholder="Mahalle, Sokak, No, Daire..." required></textarea>
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0"><i class="bi bi-credit-card"></i> Kredi / Banka Kartı ile Ödeme</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <small><i class="bi bi-info-circle"></i> <strong>Güvenli Test Modu:</strong> Lütfen sahte ödemenin onaylanması için 16 haneli herhangi bir sahte kart numarası ve 3 haneli CVV giriniz.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CardHolderName" class="form-label">Kart Üzerindeki İsim</label>
+                            <input asp-for="CardHolderName" class="form-control" required />
+                            <span asp-validation-for="CardHolderName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CardNumber" class="form-label">Kart Numarası</label>
+                            <input asp-for="CardNumber" class="form-control" placeholder="1234123412341234" maxlength="16" required />
+                            <span asp-validation-for="CardNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="ExpireMonth" class="form-label">Ay</label>
+                                <input asp-for="ExpireMonth" class="form-control" placeholder="MM" maxlength="2" required />
+                                <span asp-validation-for="ExpireMonth" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="ExpireYear" class="form-label">Yıl</label>
+                                <input asp-for="ExpireYear" class="form-control" placeholder="YY" maxlength="2" required />
+                                <span asp-validation-for="ExpireYear" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Cvv" class="form-label">CVV</label>
+                                <input asp-for="Cvv" class="form-control" placeholder="123" maxlength="3" required />
+                                <span asp-validation-for="Cvv" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100 mt-4">
+                            <i class="bi bi-shield-check"></i> Güvenli Ödeme Yap ve Siparişi Bitir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+

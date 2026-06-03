@@ -1,0 +1,70 @@
+﻿@model dynamic
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="p-4 mb-4" style="background-color: #141414; border: 1px solid #222222;">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h3 class="text-uppercase fw-light text-white mb-1" style="letter-spacing: 1px;">Sipariş Bilgileri</h3>
+                <p class="text-muted small mb-0">Sipariş No: #@Model.Id</p>
+            </div>
+            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                <span class="badge p-2 text-uppercase rounded-0 bg-dark text-light border border-secondary" style="letter-spacing: 1px;">
+                    DURUM: @Model.OrderStatus
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="p-4" style="background-color: #141414; border: 1px solid #222222; min-height: 250px;">
+                <h5 class="text-uppercase fs-6 text-muted mb-4" style="letter-spacing: 1px;">Alınan Ürünler</h5>
+                
+                @if (Model.OrderItems != null)
+                {
+                    foreach (var item in Model.OrderItems)
+                    {
+                        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-dark">
+                            <div>
+                                <h6 class="text-white mb-0">@item.Product.Name</h6>
+                                <span class="text-muted small">Adet: @item.Quantity</span>
+                            </div>
+                            <span class="text-light fw-bold">@((item.Quantity * item.Price).ToString("C2"))</span>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="p-4 mb-3" style="background-color: #141414; border: 1px solid #222222;">
+                <h5 class="text-uppercase fs-6 text-muted mb-3" style="letter-spacing: 1px;">Ödeme Paneli</h5>
+                <form asp-controller="Order" asp-action="CheckOut" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <button type="submit" class="btn btn-luxury w-100 py-2">
+                        <i class="fa-solid fa-credit-card me-2"></i> Güvenli Ödeme Yap
+                    </button>
+                </form>
+            </div>
+
+            <div class="p-4" style="background-color: #0d0d0d; border: 1px solid #222222;">
+                <h6 class="text-uppercase text-muted small mb-3" style="letter-spacing: 1px;">Sipariş Durumu Değiştir (Test)</h6>
+                <form asp-controller="Order" asp-action="ChangeStatus" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <div class="input-group">
+                        <select name="status" class="form-select bg-dark text-white border-secondary rounded-0 btn-sm">
+                            <option value="0">Beklemede</option>
+                            <option value="1">Onaylandı</option>
+                            <option value="2">Kargolandı</option>
+                            <option value="3">Tamamlandı</option>
+                        </select>
+                        <button type="submit" class="btn btn-outline-light btn-sm rounded-0">Güncelle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

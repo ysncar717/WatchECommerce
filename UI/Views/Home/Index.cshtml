@@ -1,0 +1,102 @@
+﻿@model IEnumerable<Core.Concretes.DTOs.ProductListItemDto>
+
+@{
+    ViewData["Title"] = "Anasayfa - Chronos Vitrin";
+    var categories = ViewBag.Categories as List<string> ?? new List<string>();
+    var brands = ViewBag.Brands as List<string> ?? new List<string>();
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 mb-4">
+            <div class="card bg-dark text-white border-secondary p-3 shadow">
+               
+                @if (ViewBag.SelectedCategory != null || ViewBag.SelectedBrand != null)
+                {
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-sm btn-outline-danger w-100 mb-3 fw-bold">
+                        ❌ Filtreleri Temizle
+                    </a>
+                }
+                
+                <h5 class="text-uppercase text-warning mb-3 border-bottom border-secondary pb-2">Kategoriler</h5>
+                <ul class="list-group list-group-flush bg-transparent">
+                    @foreach (var cat in categories)
+                    {
+                         bool isSelected = ViewBag.SelectedCategory == cat;
+                        <li class="list-group-item bg-transparent border-0 ps-0 py-1">
+                            <a href="@Url.Action("Index", "Home", new { category = cat, brand = ViewBag.SelectedBrand })"
+                                   class="text-decoration-none hover-warning @(isSelected ? "text-warning fw-bold" : "text-light")">
+                                ▪ @cat
+                            </a>
+                        </li>
+                    }
+                </ul>
+
+                <h5 class="text-uppercase text-warning mt-4 mb-3 border-bottom border-secondary pb-2">Markalar</h5>
+                <ul class="list-group list-group-flush bg-transparent">
+                    @foreach (var brand in brands)
+                    {
+                        bool isSelected = ViewBag.SelectedBrand == brand;
+                        <li class="list-group-item bg-transparent border-0 ps-0 py-1">
+                            <a href="@Url.Action("Index", "Home", new { category = ViewBag.SelectedCategory, brand = brand })"
+                                   class="text-decoration-none hover-warning @(isSelected ? "text-warning fw-bold" : "text-light")">
+                                ▪ @brand
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-9 col-md-8">
+            <h3 class="text-white mb-4">Lüks Saat Koleksiyonumuz</h3>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <div class="col">
+                            <div class="card h-100 bg-dark text-white border-secondary shadow-sm">
+                                <img src="@item.CoverImageUrl" class="card-img-top" alt="@item.Name" style="height: 220px; object-fit: cover;">
+                                
+                                <div class="card-body d-flex flex-column justify-content-between">
+                                    <div>
+                                        <span class="badge bg-secondary mb-1">@item.BrandName</span>
+                                        <span class="badge bg-dark border border-warning text-warning mb-1">@item.CategoryName</span>
+                                        <h5 class="card-title text-truncate mt-1">@item.Name</h5>
+                                    </div>
+                                    
+                                    <div class="mt-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="text-muted text-decoration-line-through">@item.Price.ToString("C2")</span>
+                                            <span class="text-success fw-bold fs-5">
+                                                @((item.Price * (100 - 10) / 100).ToString("C2")) @* İndirimli Fiyat Hesaplama *@
+                                            </span>
+                                        </div>
+                                        
+                                        <a href="@Url.Action("AddToCart", "Shop", new { pid = item.Id })" class="btn btn-warning w-100 fw-bold">
+                                            <i class="bi bi-cart-plus"></i> Sepete Ekle
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12">
+                        <p class="text-muted">Vitrin için sergilenecek ürün bulunamadı.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-warning:hover {
+        color: #ffc107 !important;
+        transition: 0.2s;
+    }
+</style>
